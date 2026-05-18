@@ -1,0 +1,177 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 0;
+}
+
+/* NAVBAR */
+nav {
+    background-color: #1a1a2e;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.nav-knapper a {
+    color: white;
+    text-decoration: none;
+    border: 1px solid white;
+    padding: 5px 12px;
+    border-radius: 6px;
+    margin-left: 8px;
+    font-size: 0.9rem;
+}
+
+/* TO-KOLONNE LAYOUT */
+.side {
+    display: flex;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+    align-items: flex-start;
+}
+
+/* SKJEMA */
+.skjema {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.skjema h2 {
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+    margin-top: 12px;
+    color: #444;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: 80px;
+}
+
+/* Legg til-knapp (blå) */
+.skjema button {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    width: 100%;
+    margin-top: 14px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.skjema button:hover {
+    background: #357abd;
+}
+
+/* MELDINGER */
+.meldinger-seksjon {
+    flex: 1;
+}
+
+.meldinger-seksjon h2 {
+    margin-bottom: 4px;
+}
+
+.undertekst {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+}
+
+/* MELDINGSKORT */
+.kort {
+    background: white;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.kort-tekst b {
+    font-size: 0.95rem;
+    color: #1a1a2e;
+}
+
+.kort-tekst p {
+    margin: 4px 0 0 0;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.dato {
+    font-size: 0.75rem !important;
+    color: #aaa !important;
+}
+
+.kort-knapper {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* GUL rediger-knapp */
+.rediger {
+    background: #f0c030;
+    color: #333;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.rediger:hover {
+    background: #d4a800;
+}
+
+/* RØD slett-knapp */
+.slett {
+    background: #e84040;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.slett:hover {
+    background: #c0392b;
+}

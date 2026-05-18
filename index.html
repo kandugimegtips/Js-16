@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oppslagstavle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🚀 Oppslagstavle</div>
+        <div class="nav-knapper">
+            <a href="#">Hjem</a>
+            <a href="#">Kontakt meg</a>
+        </div>
+    </nav>
+
+    <div class="side">
+
+        <!-- VENSTRE: Skjema -->
+        <div class="skjema">
+            <h2>Legg til ny melding</h2>
+
+            <label>Tittel</label>
+            <input type="text" id="titleInput" placeholder="F.eks. Prosjektinnlevering">
+
+            <label>Melding</label>
+            <textarea id="messageInput" placeholder="Skriv meldingen her..."></textarea>
+
+            <label>Dato</label>
+            <input type="date" id="dateInput">
+
+            <button id="addBtn">Legg til melding</button>
+        </div>
+
+        <!-- HØYRE: Meldinger -->
+        <div class="meldinger-seksjon">
+            <h2>Meldinger</h2>
+            <p class="undertekst">Meldinger leses fra Firebase og vises her.</p>
+            <div id="meldinger"></div>
+        </div>
+
+    </div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, set, remove, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAc2hnpPS-ItypPoe6y-xl3NDXTxepT3ps",
+        authDomain: "fir-3-7f017.firebaseapp.com",
+        databaseURL: "https://fir-3-7f017-default-rtdb.firebaseio.com",
+        projectId: "fir-3-7f017",
+        storageBucket: "fir-3-7f017.firebasestorage.app",
+        messagingSenderId: "61354961173",
+        appId: "1:61354961173:web:7f967516d3992942d5211c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Legg til melding
+    document.getElementById("addBtn").addEventListener("click", function () {
+        const tittel  = document.getElementById("titleInput").value;
+        const melding = document.getElementById("messageInput").value;
+        const dato    = document.getElementById("dateInput").value;
+        const userId  = Date.now();
+
+        writeUserData(userId, tittel, melding, dato);
+    });
+
+    function writeUserData(userId, tittel, melding, dato) {
+        set(ref(db, "meldinger/" + userId), {
+            tittel: tittel,
+            melding: melding,
+            dato: dato
+        });
+
+        document.getElementById("titleInput").value   = "";
+        document.getElementById("messageInput").value = "";
+        document.getElementById("dateInput").value    = "";
+    }
+
+    // Vis meldinger
+    onValue(ref(db, "meldinger"), function (snapshot) {
+        const data = snapshot.val();
+        const div  = document.getElementById("meldinger");
+        div.innerHTML = "";
+
+        if (!data) {
+            div.innerHTML = "<p>Ingen meldinger ennå.</p>";
+            return;
+        }
+
+        Object.keys(data).forEach(function (id) {
+            const tittel  = data[id].tittel;
+            const melding = data[id].melding;
+            const dato    = data[id].dato;
+
+            div.innerHTML += `
+                <div class="kort">
+                    <div class="kort-tekst">
+                        <b>📢 ${tittel}</b>
+                        <p>${melding}</p>
+                        <p class="dato">${dato}</p>
+                    </div>
+                    <div class="kort-knapper">
+                        <button class="rediger" onclick="redigerMelding('${id}', '${tittel}', '${melding}', '${dato}')">Rediger</button>
+                        <button class="slett" onclick="slettMelding('${id}')">Slett</button>
+                    </div>
+                </div>
+            `;
+        });
+    });
+
+    // Slett melding
+    window.slettMelding = function (id) {
+        remove(ref(db, "meldinger/" + id));
+    };
+
+    // Rediger melding
+    window.redigerMelding = function (id, tittel, melding, dato) {
+        const nyTittel  = prompt("Ny tittel:", tittel);
+        const nyMelding = prompt("Ny melding:", melding);
+        const nyDato    = prompt("Ny dato:", dato);
+
+        if (nyTittel && nyMelding) {
+            update(ref(db, "meldinger/" + id), {
+                tittel: nyTittel,
+                melding: nyMelding,
+                dato: nyDato
+            });
+        }
+    };
+
+</script>
+</body>
+</html>
